@@ -17,13 +17,13 @@ public class Book {
         this.year = year;
     }//ends constructor
     
-    
     //toString()
     @Override
     public String toString(){
         String testing = String.format("Title: %20s\nAuthor: %10s\nYear: %6d",title, author, year);
         return testing;
-    }
+    }//end toString
+
     //get y set
     /**
      * @param title
