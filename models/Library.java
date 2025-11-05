@@ -130,19 +130,56 @@ public class Library {
         System.err.println("----------\n");
     }//end showAllBooks
     
-    
-    
-    /* 
-    
-    
-    removeOldBooks(int yearLimit){
-        return ;
+
+    public void removeOldBooks(int yearLimit){
+        boolean validInput = false;// is set to false so that the while loop can work
+        String userInput = "";
+        List <Book> removeBookList = new ArrayList<Book>(); //array that will save all the books we want to delete    
+        Scanner scanner = new Scanner(System.in);
+
+
+        for (Book book : BookList) {//for each that will tell how many books exist before the year given
+            if (yearLimit>book.getYear()) {//if the year of the book is smaller than the yearLimit
+            removeBookList.add(book);//add the boot to the array 
+            }//end if
+        }//end for each
+        if (removeBookList.size() == 0) {
+            System.err.println("There are no books before that year");
+        }if (removeBookList.size() == BookList.size()) {
+            while (!validInput) {
+                System.err.println("This will remove all books from the library, procede? [Y]es, [N]o");
+                try {//validates that the user enters a String
+                    userInput = scanner.nextLine();
+                    validInput = true;//the user enterd a String
+                } catch (InputMismatchException e) {
+                    System.out.println("Invalid input. Please enter [Y]es or [N]o.");
+                    scanner.next(); //consumes the invalid input to prevent an infinite loop
+                }//end try_catch
+            }//end while
+            userInput = userInput.toUpperCase();
+            if (userInput.equals("Y")){
+                BookList.removeAll(removeBookList);//we remove all elements in the array   
+                System.err.println("Removed all books"); 
+            } if (userInput.contains("N")) {
+                System.err.println("Canceled the operation");
+            }//end if
+        }else{
+            BookList.removeAll(removeBookList);//we remove all elements in the array    
+        }//end if-else
+        scanner.close();
     }//end removeOldBooks
-    searchByAuthor(String author){
-        return ;
-    }//end searchByAuthor*/
+    
+    public void searchByAuthor(String author){
+        for (Book book : BookList) {
+            if (book.getAuthor().equals(author)) {
+            System.err.println("The books by that auuthor are: \n" + book.toString());
+            }//end if
+        }
+    }//end searchByAuthor
+    
 
     /**
+     * Get Set
      * @param Booklist
      */
     public void setBookList(List<Book> BookList){
