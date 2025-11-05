@@ -5,7 +5,8 @@ public enum MenuOption {
     SHOW("Show all books"),
     SEARCH_AUTHOR("Show all books by an author"),
     DELETE_TITLE("Delete a book by it's title"),
-    DELETE_YEAR("Delete all books before a given year");
+    DELETE_YEAR("Delete all books before a given year"),
+    EXIT("Exit program");
     
     /*
      * ---------

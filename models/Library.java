@@ -187,9 +187,10 @@ public class Library {
     }//end removeOldBooks
     
     public void searchByAuthor(String author){
+        System.err.println("The books by that author are: \n");
         for (Book book : BookList) {
             if (book.getAuthor().equals(author)) {
-            System.err.println("The books by that author are: \n" + book.toString());
+            System.err.println(book.toString() + "\n");
             }//end if
         }
     }//end searchByAuthor

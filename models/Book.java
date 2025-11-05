@@ -34,7 +34,7 @@ public class Book {
     //toString() shows all the info in a string that can be easily accessed
     @Override
     public String toString(){
-        String testing = String.format("Title: %20s\nAuthor: %10s\nYear: %6d",title, author, year);
+        String testing = String.format("Title: %s\nAuthor: %s\nYear: %d",title, author, year);
         return testing;
     }//end toString
 
