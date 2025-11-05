@@ -1,11 +1,19 @@
 package models;
 
 public class Book {
-    //declaramos atributos
+    /*
+     * ---------
+     * ATTRIBUTES
+     * ---------
+     */
     private String title, author;
     private int year;
 
-    //constructores
+    /*
+     * -----------
+     * CONSTRUCTOR
+     * -----------
+     */
     /**
      * @param title
      * @param author
@@ -17,14 +25,24 @@ public class Book {
         this.year = year;
     }//ends constructor
     
-    //toString()
+
+    /*
+     * -------
+     * METHODS
+     * -------
+     */
+    //toString() shows all the info in a string that can be easily accessed
     @Override
     public String toString(){
         String testing = String.format("Title: %20s\nAuthor: %10s\nYear: %6d",title, author, year);
         return testing;
     }//end toString
 
-    //get y set
+    /*
+     * -----------
+     * GET AND SET
+     * -----------
+     */
     /**
      * @param title
      */

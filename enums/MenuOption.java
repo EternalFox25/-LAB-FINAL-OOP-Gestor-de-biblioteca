@@ -6,10 +6,19 @@ public enum MenuOption {
     SEARCH_AUTHOR("Show all books by an author"),
     DELETE_TITLE("Delete a book by it's title"),
     DELETE_YEAR("Delete all books before a given year");
-
+    
+    /*
+     * ---------
+     * ATTRIBUTES 
+     * ---------
+     */
     private final String description;
     
-    //constructor
+    /*
+     * -----------
+     * CONSTRUCTOR
+     * -----------
+     */
     MenuOption(String description){
         this.description = description;
     }//end MenuOption constructor
@@ -17,7 +26,14 @@ public enum MenuOption {
     public String getDescription(){
         return description;
     }
-    
+    //only define get since set can't be used because all are constants
+
+    /*
+     * -------
+     * METHODS
+     * -------
+     */
+
     //Prints the menu
     public static void printMenu(){
         System.err.println("---------- Welcome to the library ----------");

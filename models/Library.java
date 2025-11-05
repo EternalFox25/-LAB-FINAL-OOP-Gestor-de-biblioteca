@@ -1,25 +1,42 @@
 package models;
 
+//imports
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
 public class Library {
+    /*
+     * ---------
+     * ATTRIBUTES 
+     * ---------
+     */
+    
     private  List<Book> BookList = new ArrayList<Book>();
 
-
-    //constructor
+    /*
+     * -------
+     * CONSTRUCTOR
+     * -------
+     */
     public Library(ArrayList<Book> BookList){
         this.BookList = BookList;
     }
 
-    //metodos
-    public void addBook(Book book){//falta agregar que pueda agregar mas de un libro
+    /*
+     * -------
+     * METHODS
+     * -------
+     */
+    
+     //Adds a book to the array
+    public void addBook(Book book){//if possible make it so that the user can choose how many of the book to add
         BookList.add(book);
         System.err.println("added "+ book.getTitle());
     }//end addBook
 
+    //deletes a book it takes into consideration all the 
     public void removeBook(String title){
         int counter = 0;
         int booksToKeep = 0;
@@ -28,7 +45,7 @@ public class Library {
         boolean validInput1 = false;// is set to false so that the while loop can work
         boolean validInput2 = false;// is set to false so that the while loop can work
         int userInput = 0;
-        //first we will analize if the book is present more than once.
+        //first we will analyze if the book is present more than once.
         for (Book book : BookList) {//for each that will tell how many times the book is in the array
             if (title.equals(book.getTitle())) {//if the string is the same as the title of one of the books in the array
             removeBookList.add(book);
@@ -45,13 +62,13 @@ public class Library {
         if (counter > 1) {
             do {
                 while (!validInput1) {
-                System.err.println("There's " + counter + " instances of this book, how many do you want to delete? \n1.One\n2.Some\n3.All\n4. Salir");
+                System.err.println("There's " + counter + " instances of this book, how many do you want to delete? \n1. One\n2. Some\n3. All\n4. Exit");
                 try {//validates that the user enters a number
                     userInput = scan.nextInt();
-                    validInput1 = true;//the user enterd a number
+                    validInput1 = true;//the user entered a number
                 } catch (InputMismatchException e) {
                     System.out.println("Invalid input. Please enter a number.");
-                    scan.next(); //onsumes the invalid input to prevent an infinite loop
+                    scan.next(); //consumes the invalid input to prevent an infinite loop
                 }//end try_catch
                 }//end while
                 validInput1 = false;
@@ -66,10 +83,10 @@ public class Library {
                             System.err.println("How many do you want to delete? There are " + counter + " books with that title");
                             try {
                                 userInput = scan.nextInt();
-                                validInput1 = true;//the user enterd a number
+                                validInput1 = true;//the user entered a number
                             } catch (InputMismatchException e) {
                                 System.out.println("Invalid input. Please enter a number.");
-                                scan.next(); //onsumes the invalid input to prevent an infinite loop
+                                scan.next(); //consumes the invalid input to prevent an infinite loop
                             }//end try_catch
                             try {
                                 //System.err.println(removeAllBookList.size());
@@ -77,7 +94,7 @@ public class Library {
                                 validInput2 = true;
                             } catch (IndexOutOfBoundsException e) {
                                 System.out.println("Invalid input. Please enter a positive number smaller than " + counter + ".");
-                                scan.next(); //onsumes the invalid input to prevent an infinite loop
+                                scan.next(); //consumes the invalid input to prevent an infinite loop
 
                             }//end try_catch
                         }//end while
@@ -147,10 +164,10 @@ public class Library {
             System.err.println("There are no books before that year");
         }if (removeBookList.size() == BookList.size()) {
             while (!validInput) {
-                System.err.println("This will remove all books from the library, procede? [Y]es, [N]o");
+                System.err.println("This will remove all books from the library, proceed? [Y]es, [N]o");
                 try {//validates that the user enters a String
                     userInput = scanner.nextLine();
-                    validInput = true;//the user enterd a String
+                    validInput = true;//the user entered a String
                 } catch (InputMismatchException e) {
                     System.out.println("Invalid input. Please enter [Y]es or [N]o.");
                     scanner.next(); //consumes the invalid input to prevent an infinite loop
@@ -172,15 +189,16 @@ public class Library {
     public void searchByAuthor(String author){
         for (Book book : BookList) {
             if (book.getAuthor().equals(author)) {
-            System.err.println("The books by that auuthor are: \n" + book.toString());
+            System.err.println("The books by that author are: \n" + book.toString());
             }//end if
         }
     }//end searchByAuthor
     
 
-    /**
-     * Get Set
-     * @param Booklist
+    /*
+     * -----------
+     * GET AND SET
+     * -----------
      */
     public void setBookList(List<Book> BookList){
         this.BookList = BookList;
