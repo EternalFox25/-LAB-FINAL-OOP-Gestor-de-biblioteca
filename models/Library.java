@@ -120,7 +120,7 @@ public class Library {
                         BookList = removeBookList;
                         System.err.println("Removed " + title +", "+ userInput + " times");
                         userInput = 4;//to escape the switch
-                    scan.close();//closes here because it will no longer be used
+                    
                     break; 
 
                     case 3://if the user wants to delete all books
@@ -136,6 +136,7 @@ public class Library {
                     break;
             }//end switch
             } while (userInput != 4);//end do-while
+            //scan.close();//closes here because it will no longer be used
         }//end if
     }//end removeBook
     
@@ -147,7 +148,6 @@ public class Library {
         System.err.println("----------\n");
     }//end showAllBooks
     
-
     public void removeOldBooks(int yearLimit){
         boolean validInput = false;// is set to false so that the while loop can work
         String userInput = "";
@@ -183,7 +183,7 @@ public class Library {
         }else{
             BookList.removeAll(removeBookList);//we remove all elements in the array    
         }//end if-else
-        scanner.close();
+        //scanner.close(); //Cant close scanner because it brakes Main
     }//end removeOldBooks
     
     public void searchByAuthor(String author){

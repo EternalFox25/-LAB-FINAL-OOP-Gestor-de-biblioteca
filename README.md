@@ -1,0 +1,1 @@
+There are some problems with this, the classes in Library that use scanners should be rethought. And there is a lot of repeated code, such as the checks of input when calling a scanner, this maybe could be turned into a method that could be called instead of writing so many times the same thing.

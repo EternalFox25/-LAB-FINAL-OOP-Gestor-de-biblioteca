@@ -82,7 +82,6 @@ public class Main {
                     while (!validInput) {
                         System.err.println("Enter the name of the book");
                         try {//validates that the user enters a String
-                            scan.next(); //consumes the previous input
                             userInputTitle = scan.nextLine();;
                             validInput = true;//the user entered a String
                         } catch (InputMismatchException e) {
@@ -97,7 +96,7 @@ public class Main {
                     while (!validInput) {
                         System.err.println("Enter the year the book was published");
                         try {//validates that the user enters a String
-                            userInputYear = scan.nextInt();
+                            userInputYear = Integer.parseInt(scan.nextLine());
                             validInput = true;//the user entered a String
                         } catch (InputMismatchException e) {
                             System.out.println("Invalid input. One of the inputs was incorrect");
